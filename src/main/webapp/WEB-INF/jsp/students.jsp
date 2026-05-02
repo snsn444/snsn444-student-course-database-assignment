@@ -1,0 +1,5 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %><html><head><title>Students</title><link rel="stylesheet" href="/css/styles.css"></head><body>
+<header><b>Academic Records</b><a href="/students">Students</a><a href="/courses">Courses</a><a class="primary" href="/students/new">New Student</a></header>
+<main><h1>Student Register</h1><c:if test="${not empty message}"><p class="notice">${message}</p></c:if>
+<h2>Current Students</h2><table><tr><th>Name</th><th>Email</th><th>Semester</th><th>Course</th><th></th></tr><c:forEach var="s" items="${students}"><tr><td>${s.fullName}</td><td>${s.email}</td><td>${s.semester}</td><td>${s.course.code}</td><td><a href="/students/${s.id}/edit">Edit</a></td></tr></c:forEach></table>
+<h2>Enrollment Join View</h2><table><tr><th>Student</th><th>Course</th><th>Instructor</th><th>Semester</th></tr><c:forEach var="r" items="${overview}"><tr><td>${r.fullName}</td><td>${r.courseCode} - ${r.courseTitle}</td><td>${r.instructor}</td><td>${r.semester}</td></tr></c:forEach></table></main></body></html>
